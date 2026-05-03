@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tyrone Campaign — Work Planner | May 2–15, 2026</title>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #121212;
+    --surface-2: #1a1a1a;
+    --border: #2a2a2a;
+    --border-light: #333333;
+    --gold: #c9a96e;
+    --gold-dim: rgba(201,169,110,0.6);
+    --white: #f5f2ec;
+    --white-dim: rgba(245,242,236,0.7);
+    --muted: #6a6a62;
+    --urgent: #ef476f;
+    --warning: #f4a261;
+    --ok: #52b788;
+    --blue: #4fc3f7;
+    --serif: Georgia, serif;
+    --sans: 'Segoe UI', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 0;
+  }
+
+  /* HEADER */
+  .page-header {
+    background: linear-gradient(135deg, #0f0a08 0%, #1a1210 50%, #120c08 100%);
+    padding: 48px 56px 40px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .header-tag {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-tag::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .page-header h1 {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+
+  .page-header h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .page-header p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .deadline-banner {
+    margin-top: 20px;
+    background: rgba(239,71,111,0.08);
+    border: 1px solid rgba(239,71,111,0.25);
+    border-left: 3px solid var(--urgent);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .deadline-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--urgent);
+    color: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .deadline-text {
+    flex: 1;
+  }
+
+  .deadline-text strong {
+    color: var(--urgent);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .deadline-text span {
+    font-size: 12px;
+    color: var(--white-dim);
+  }
+
+  /* LAYOUT */
+  .main {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 44px 56px;
+  }
+
+  /* TIMELINE */
+  .timeline-header {
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .timeline-header h2 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .timeline-header p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* PHASE BLOCKS */
+  .phase-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .phase-header {
+    background: var(--surface-2);
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .phase-num {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 400;
+    flex-shrink: 0;
+  }
+
+  .phase-num.urgent { background: var(--urgent); color: var(--bg); }
+  .phase-num.warning { background: var(--warning); color: var(--bg); }
+  .phase-num.ok { background: var(--ok); color: var(--bg); }
+
+  .phase-title {
+    flex: 1;
+  }
+
+  .phase-title strong {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--white);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .phase-title span {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .phase-days {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border: 1px solid;
+  }
+
+  .phase-days.urgent { color: var(--urgent); border-color: rgba(239,71,111,0.4); background: rgba(239,71,111,0.08); }
+  .phase-days.warning { color: var(--warning); border-color: rgba(244,162,97,0.4); background: rgba(244,162,97,0.08); }
+  .phase-days.ok { color: var(--ok); border-color: rgba(82,183,136,0.4); background: rgba(82,183,136,0.08); }
+
+  .phase-body {
+    padding: 0;
+  }
+
+  /* TASK ROW */
+  .task-row {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .task-row:last-child { border-bottom: none; }
+
+  .task-checkbox {
+    width: 52px;
+    background: var(--surface-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .task-checkbox input {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+
+  .task-content {
+    flex: 1;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .task-text {
+    flex: 1;
+  }
+
+  .task-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 3px;
+  }
+
+  .task-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .task-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .task-duration {
+    font-size: 11px;
+    color: var(--gold-dim);
+    letter-spacing: 0.05em;
+  }
+
+  .task-tag {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border: 1px solid;
+  }
+
+  .task-tag.dev { color: var(--blue); border-color: rgba(79,195,247,0.35); background: rgba(79,195,247,0.06); }
+  .task-tag.content { color: var(--gold); border-color: rgba(201,169,110,0.35); background: rgba(201,169,110,0.06); }
+  .task-tag.design { color: var(--warning); border-color: rgba(244,162,97,0.35); background: rgba(244,162,97,0.06); }
+  .task-tag.strategy { color: var(--ok); border-color: rgba(82,183,136,0.35); background: rgba(82,183,136,0.06); }
+
+  /* QUESTIONS */
+  .questions-section {
+    margin-top: 48px;
+  }
+
+  .q-header {
+    margin-bottom: 28px;
+  }
+
+  .q-header h2 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .q-header p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    display: flex;
+    gap: 16px;
+  }
+
+  .q-num {
+    width: 32px;
+    height: 32px;
+    background: rgba(201,169,110,0.12);
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .q-content {
+    flex: 1;
+  }
+
+  .q-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .q-why {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 40px 0;
+  }
+
+  strong { color: var(--gold); }
+
+  @media (max-width: 768px) {
+    .page-header { padding: 32px 24px; }
+    .main { padding: 32px 24px; }
+    .task-content { flex-direction: column; align-items: flex-start; }
+    .task-meta { width: 100%; justify-content: space-between; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <p class="header-tag">Campaign Execution Planner</p>
+  <h1>Tyrone Nieuwoudt<br><em>14-Day Sprint to Launch</em></h1>
+  <p>Work Period: May 2–15, 2026 &nbsp;·&nbsp; Prepared for: Njabulo Mahumane</p>
+  
+  <div class="deadline-banner">
+    <div class="deadline-icon">⏱</div>
+    <div class="deadline-text">
+      <strong>Hard Deadline: May 15, 2026</strong>
+      <span>Entire campaign must be live: landing pages, email sequence, newsletter, fast-track option, GA4 tracking, and SEO optimisation</span>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- TIMELINE OVERVIEW -->
+  <div class="timeline-header">
+    <h2>Sprint Timeline — 3 Phases Over 14 Days</h2>
+    <p>Phase 1: Foundation (May 2–5) · Phase 2: Integration (May 6–11) · Phase 3: Testing & Launch (May 12–15)</p>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase-block">
+    <div class="phase-header">
+      <div class="phase-num urgent">1</div>
+      <div class="phase-title">
+        <strong>Phase 1 — Foundation Build</strong>
+        <span>Landing pages, technical setup, content architecture</span>
+      </div>
+      <div class="phase-days urgent">May 2–5 (4 Days)</div>
+    </div>
+    <div class="phase-body">
+      
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Complete CSS portion of IWED5112 assignment</div>
+            <div class="task-desc">Finish college coursework requirement to clear headspace for client work</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">3–4 hours</div>
+            <div class="task-tag dev">Dev</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Edit landing pages with Tyrone's emailed content</div>
+            <div class="task-desc">Replace placeholder copy with his newsletter topics, testimonials, and brand voice. Update both Option A (CTA) and Option B (brand overview).</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">2–3 hours</div>
+            <div class="task-tag content">Content</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Add Tyrone's professional photo to both landing pages</div>
+            <div class="task-desc">Extract/crop photo from materials, optimise for web, embed in hero or about section of both pages</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">1 hour</div>
+            <div class="task-tag design">Design</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Specify content allocation: which content goes to Option A vs. Option B</div>
+            <div class="task-desc">Option B (brand overview) = philosophy, approach, testimonials. Option A (CTA page) = urgency, benefits, form, social proof. Document this in a content map.</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">1 hour</div>
+            <div class="task-tag strategy">Strategy</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Set up Google Analytics 4 property and connect to both landing pages</div>
+            <div class="task-desc">Create GA4 account for Tyrone, generate Measurement ID, replace G-XXXXXXXX in both HTML files, verify tracking is working</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">1–2 hours</div>
+            <div class="task-tag dev">Dev</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Embed Calendly signup widget into both landing pages</div>
+            <div class="task-desc">Integrate Calendly popup widget (already partially done), test booking flow, ensure confirmation emails work</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">1 hour</div>
+            <div class="task-tag dev">Dev</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-block">
+    <div class="phase-header">
+      <div class="phase-num warning">2</div>
+      <div class="phase-title">
+        <strong>Phase 2 — Integration & Content</strong>
+        <span>Email sequence, newsletter, blog, SEO, payment funnel</span>
+      </div>
+      <div class="phase-days warning">May 6–11 (6 Days)</div>
+    </div>
+    <div class="phase-body">
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Decide: Graphics in emails or text-only?</div>
+            <div class="task-desc">Test both approaches with mockups. Consider deliverability (text-only often higher inbox rate) vs. brand impact (graphics reinforce premium positioning). Document decision.</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">2 hours</div>
+            <div class="task-tag strategy">Strategy</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Design graphics for cold outreach email and email sequence (if using graphics)</div>
+            <div class="task-desc">Create 3–5 branded visuals: header image, section dividers, CTA buttons. Ensure women-first positioning is reflected in imagery (strength, professional, aspirational, not aesthetic-focused).</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">4–5 hours</div>
+            <div class="task-tag design">Design</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Build blog/newsletter section on landing pages</div>
+            <div class="task-desc">Create "Insights" section on Option B (brand overview page). Convert Tyrone's 18 newsletter topics into 600–800 word web articles. Format in dark theme, add metadata, create article index page.</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">8–10 hours</div>
+            <div class="task-tag content">Content</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Connect blog/newsletter to email opt-ins who completed signup sequence</div>
+            <div class="task-desc">Set up Mailchimp automation: when user completes Email 4 (conversion email), tag them as "nurture-complete" and enrol in fortnightly newsletter list. Newsletter emails link back to blog articles.</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">2–3 hours</div>
+            <div class="task-tag dev">Dev</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Connect landing page signups to email sequence in Mailchimp</div>
+            <div class="task-desc">Formspree submission → Mailchimp audience. Set up automation: new subscriber triggers Email 1 immediately, Email 2 (+2 days), Email 3 (+5 days), Email 4 (+8 days). Test flow end-to-end.</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">2–3 hours</div>
+            <div class="task-tag dev">Dev</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Add fast-track paid option to landing page architecture</div>
+            <div class="task-desc">Create Option C page (fast-track variant) based on Option A structure. Add direct pricing, payment CTA, "ready to commit" messaging. Link from Option B's "Book a Session" as alternative to free consult path.</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">3–4 hours</div>
+            <div class="task-tag dev">Dev</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Optimise landing pages for SEO (title tags, meta descriptions, H1/H2 structure)</div>
+            <div class="task-desc">Add title tags, meta descriptions, Open Graph tags. Ensure proper heading hierarchy. Target keywords: "online personal trainer Cape Town", "women's health coach South Africa", "bespoke fitness concierge".</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">2–3 hours</div>
+            <div class="task-tag dev">Dev</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Optimise blog/newsletter articles for SEO</div>
+            <div class="task-desc">Add SEO-friendly URLs, meta descriptions, internal linking between articles, schema markup for articles. Each post targets long-tail keywords (e.g., "cortisol and fitness women over 40 South Africa").</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">3–4 hours</div>
+            <div class="task-tag dev">Dev</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase-block">
+    <div class="phase-header">
+      <div class="phase-num ok">3</div>
+      <div class="phase-title">
+        <strong>Phase 3 — Testing, QA & Launch</strong>
+        <span>End-to-end testing, mobile optimisation, go-live checklist</span>
+      </div>
+      <div class="phase-days ok">May 12–15 (4 Days)</div>
+    </div>
+    <div class="phase-body">
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Test entire user journey: landing page → form submission → email sequence → newsletter enrolment</div>
+            <div class="task-desc">Submit test form on both pages, verify emails arrive correctly, check timing, verify newsletter enrolment after Email 4, confirm all links work</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">2 hours</div>
+            <div class="task-tag dev">Dev</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Test Calendly booking flow end-to-end</div>
+            <div class="task-desc">Book test session via both pages, verify confirmation emails, check calendar sync, ensure Tyrone receives notifications</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">1 hour</div>
+            <div class="task-tag dev">Dev</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Mobile responsiveness check across all pages</div>
+            <div class="task-desc">Test Option A, Option B, Option C (fast-track), and all blog articles on iPhone, Android, tablet. Fix any layout breaks, ensure forms work on mobile.</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">2–3 hours</div>
+            <div class="task-tag dev">Dev</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Verify Google Analytics 4 is tracking correctly</div>
+            <div class="task-desc">Check GA4 real-time reports, verify page views, events, conversions are logging. Set up conversion goals (form submissions, Calendly bookings).</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">1 hour</div>
+            <div class="task-tag dev">Dev</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Cross-browser testing (Chrome, Safari, Firefox, Edge)</div>
+            <div class="task-desc">Verify all pages render correctly, fonts load, animations work, forms submit properly across browsers</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">1–2 hours</div>
+            <div class="task-tag dev">Dev</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Final content proofread across all pages and emails</div>
+            <div class="task-desc">Check spelling, grammar, tone consistency, brand voice alignment. Verify all CTAs are clear and links point to correct destinations.</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">2 hours</div>
+            <div class="task-tag content">Content</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-checkbox"><input type="checkbox"></div>
+        <div class="task-content">
+          <div class="task-text">
+            <div class="task-title">Deploy to production and notify Tyrone campaign is live</div>
+            <div class="task-desc">Upload final files, verify DNS/hosting, send Tyrone the live URLs, provide admin access to GA4 and Mailchimp, deliver campaign documentation</div>
+          </div>
+          <div class="task-meta">
+            <div class="task-duration">1 hour</div>
+            <div class="task-tag dev">Dev</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- QUESTIONS SECTION -->
+  <div class="questions-section">
+    <div class="q-header">
+      <h2>14 Critical Questions Before Execution</h2>
+      <p>Answer these to avoid rework, ensure clarity, and maximise campaign effectiveness</p>
+    </div>
+
+    <div class="question-card">
+      <div class="q-num">1</div>
+      <div class="q-content">
+        <div class="q-title">Does Tyrone have a professional headshot photo ready to use, or do we need to extract/edit one from his existing materials?</div>
+        <div class="q-why">Why: Determines whether you spend 20 minutes or 2 hours on this task. A high-quality photo signals credibility — a cropped screenshot from a video does not.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-num">2</div>
+      <div class="q-content">
+        <div class="q-title">What is the exact package name, price, and deliverables for the fast-track paid option?</div>
+        <div class="q-why">Why: You cannot build the fast-track page without knowing what to put in the pricing block. "TBD" is not a CTA. This must be locked before May 6.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-num">3</div>
+      <div class="q-content">
+        <div class="q-title">Has Tyrone set up a payment gateway (Stripe, PayFast, PayPal, Yoco), or do we need to walk him through this?</div>
+        <div class="q-why">Why: The fast-track "Pay Now" button must link somewhere functional. If he doesn't have this, you need to allocate 2–3 hours to set it up or the entire fast-track funnel is dead on arrival.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-num">4</div>
+      <div class="q-content">
+        <div class="q-title">Does Tyrone want text-only emails (higher deliverability, lower production time) or branded graphic emails (stronger brand impact, more design work)?</div>
+        <div class="q-why">Why: This is a 4–5 hour time difference. Text-only = faster execution, better inbox rates. Graphics = more professional but risk spam filters and require Canva/design work.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-num">5</div>
+      <div class="q-content">
+        <div class="q-title">If using graphics in emails, what imagery reflects the target audience (professional women 30–55) without being aesthetic-focused or alienating?</div>
+        <div class="q-why">Why: Stock photos of 20-year-old fitness models in sports bras will not resonate with the audience. You need imagery that shows strength, professionalism, confidence — not "summer body" aesthetics.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-num">6</div>
+      <div class="q-content">
+        <div class="q-title">Which of Tyrone's 18 newsletter topics should become the first 6 blog posts, and in what order of priority?</div>
+        <div class="q-why">Why: You don't have time to convert all 18 topics into web articles by May 15. Prioritise the 6 most strategically important (e.g., Stress, Cortisol, Heart Health, Brain Clarity) and build the rest post-launch.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-num">7</div>
+      <div class="q-content">
+        <div class="q-title">Should the blog section live on Option B (brand overview page) as a separate "Insights" tab, or as a standalone /blog URL?</div>
+        <div class="q-why">Why: Affects site architecture and navigation. A separate /blog page is cleaner for SEO. An embedded section on Option B keeps everything on one domain but may feel cluttered.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-num">8</div>
+      <div class="q-content">
+        <div class="q-title">What domain name is Tyrone using for the live site? Is it already purchased and DNS-configured, or do we need to handle this?</div>
+        <div class="q-why">Why: If the domain isn't ready, the campaign cannot go live on May 15. Confirm this immediately — domain registration + DNS propagation can take 24–48 hours.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-num">9</div>
+      <div class="q-content">
+        <div class="q-title">Does Tyrone have access to a Google account we can use to create the GA4 property, or should we create one for him?</div>
+        <div class="q-why">Why: GA4 setup requires a Google login. If he doesn't have one or can't share credentials, you'll need to create it, set it up, then transfer ownership later — adds complexity.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-num">10</div>
+      <div class="q-content">
+        <div class="q-title">What Calendly account is he using? Does he already have one configured, or do we need to set up event types, availability, and notifications?</div>
+        <div class="q-why">Why: Calendly integration assumes the account is already configured. If not, you need to set up his availability, booking limits (max 4 clients), confirmation emails, reminders — another 1–2 hours.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-num">11</div>
+      <div class="q-content">
+        <div class="q-title">On the content allocation: should testimonials appear on BOTH Option A (CTA page) and Option B (brand overview), or only on Option B?</div>
+        <div class="q-why">Why: Testimonials on Option A reinforce urgency and conversion. Testimonials only on Option B assume people will read the brand story first. Decide based on user journey mapping.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-num">12</div>
+      <div class="q-content">
+        <div class="q-title">Should the fortnightly newsletter be sent manually by you/Tyrone, or automated via Mailchimp's "Regular Campaign" scheduler?</div>
+        <div class="q-why">Why: Automation = less admin, consistent delivery. Manual = more control, ability to respond to current events. Decide now so the Mailchimp workflow is built correctly.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-num">13</div>
+      <div class="q-content">
+        <div class="q-title">What is the target keyword list for SEO optimisation? Are we targeting "online personal trainer South Africa" or more niche terms like "women's strength coach Cape Town"?</div>
+        <div class="q-why">Why: SEO optimisation is meaningless without a target keyword strategy. Broad terms = high competition, low conversion. Niche terms = lower traffic, higher relevance. Choose now.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-num">14</div>
+      <div class="q-content">
+        <div class="q-title">Does Tyrone want the Option C (fast-track page) to be publicly accessible, or only shared via direct link to warm leads?</div>
+        <div class="q-why">Why: If publicly accessible, it needs full SEO and navigation integration. If private link only, we skip SEO and just build the page as a hidden conversion tool for qualified prospects.</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>
